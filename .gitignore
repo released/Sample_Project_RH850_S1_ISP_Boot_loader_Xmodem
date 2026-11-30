@@ -1,0 +1,12 @@
+/DefaultBuild/*
+!/DefaultBuild/boot0000_FFFF.hex
+/tmp/
+*.mtud
+*.log
+/QualityReport*
+
+/docs/internal/
+/github_push.bat
+*.rcpe
+
+/AGENTS.md
