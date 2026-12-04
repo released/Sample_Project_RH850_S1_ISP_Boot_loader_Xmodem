@@ -1,5 +1,7 @@
 # Sample_Project_RH850_S1_ISP_Boot_loader_Xmodem
 
+[繁體中文](README.zh-TW.md) | [English](README.md)
+
 Independent RH850/F1KM-S1 Xmodem boot project for EVM R7F701684/16MHz.
 
 | Item | Configuration |
@@ -9,16 +11,16 @@ Independent RH850/F1KM-S1 Xmodem boot project for EVM R7F701684/16MHz.
 | Diagnostic Log | RLIN30 TX P0_2 / RX P0_3, 115200 8-N-1, on-board UART/USB via J14 |
 | Flash | FCL32KiB App erase,256-byte page write;RAM copy/ECC-safe read guards |
 
-App identity and IRQ settings belong to the paired App project.
-image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.
-Use build.ps1 from this project root with installed CS+/CC-RH and PowerShell.
-Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin;
-Transfer uses its project-named standalone HEX. The build report summarizes actual linked data.
-After Smart Configurator Generate Code, run the same build.ps1 entry; its hooks
-recreate owned projections and validate the linked metadata, all512 IRQ entries
-and RAM execution sections. App-only builds preserve the paired Boot.
-ENTER/END reset waits for a successfully transmitted complete reply. In the
-Xmodem variant, a control-byte TX failure cancels streaming without reset.
+- App identity and IRQ settings belong to the paired App project. image_metadata_config.h owns MCU/Flash/format;isp_transport_config.h owns the selected bus.
+- CS+ / CC-RH Build or Rebuild is the normal entry; existing hooks use PowerShell.
+- Optional build.ps1 runs from this project root.
+- Boot uses DefaultBuild/boot0000_FFFF.hex;App uses its project-named _update.bin; Transfer uses its project-named standalone HEX.
+- The build report summarizes actual linked data.
+- After Smart Configurator Generate Code, run Rebuild or the same build.ps1 entry.
+- Its hooks recreate owned projections and validate the linked metadata, all512 IRQ entries and RAM execution sections.
+- App-only builds preserve the paired Boot.
+- ENTER/END reset waits for a successfully transmitted complete reply.
+- In the Xmodem variant, a control-byte TX failure cancels streaming without reset.
 
 ## Hardware connection and image roles
 
@@ -83,11 +85,9 @@ Only the sources registered in this project's CS+ configuration are linked.
 Generated main/vector implementations must not become a second active entry.
 Retain the `custom_func.c` callbacks and the selected startup adapter after code generation.
 
-Boot and App each carry a local contract. Keep their MCU, Flash layout, image format,
-IRQ ABI, handoff and communication settings compatible when installing a pair.
-App releases are edited in `app_image_config.h` and `app_irq_handlers.h` in the App project.
-Rebuild the selected App to regenerate its metadata, vector table, update BIN and timing BINs.
-The App build does not read or rewrite a Boot checkout.
+- Boot and App each carry local contracts. Keep MCU, Flash layout, image format, IRQ ABI, handoff and communication settings compatible when installing a pair.
+- Edit App releases in `app_image_config.h` and `app_irq_handlers.h` in the App project. Rebuild the selected App to regenerate metadata, vectors, update BIN and timing BINs.
+- An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
 
 ## Diagnostic text output
 
